@@ -349,7 +349,9 @@ function beginRecognition(): void {
       else interimPart += `${transcript} `
     }
     if (finalPart) finalTranscript = `${finalTranscript} ${finalPart}`.trim()
-    if (interimPart) interimTranscript = interimPart.trim()
+    // A final result replaces the interim text it came from; keeping the old
+    // interim here made each sentence appear twice when the session ended.
+    if (finalPart || interimPart) interimTranscript = interimPart.trim()
     const preview = `${finalTranscript} ${interimTranscript}`.trim()
     if (preview) {
       console.info('[Voice/STT] result', preview)
