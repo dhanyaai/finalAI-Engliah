@@ -59,3 +59,11 @@ button,input,select{font:inherit} button{cursor:pointer;border:0} #root{min-heig
 .tabs button.active{background:var(--coral);color:var(--ink)}
 .tabs button.active{background:var(--coral)}
 @media(max-width:760px){.course-color{height:56px}}
+/* Courses screen, rebuilt to the preview's tile layout */
+.courses-screen{display:grid;gap:18px}.courses-intro{margin:0;color:var(--muted);font-weight:700;font-size:16px}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.course-tile{border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line);transition:.2s;color:var(--ink)}
+.course-tile:hover{transform:translateY(-3px)}
+.course-tile-top{padding:22px 22px 18px;display:grid;gap:8px}.course-tile-top h3{margin:4px 0 0;font-size:24px;font-weight:900;letter-spacing:-.03em}.course-tile-top p{margin:0;font-size:15px;font-weight:700}
+.course-tile-body{background:#fff;margin-top:auto;padding:14px 20px 20px;display:grid;gap:6px;border-radius:24px 24px 0 0}
+.course-tile-cta{margin-top:12px;width:100%;justify-content:center}
