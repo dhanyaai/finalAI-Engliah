@@ -67,3 +67,9 @@ button,input,select{font:inherit} button{cursor:pointer;border:0} #root{min-heig
 .course-tile-top{padding:22px 22px 18px;display:grid;gap:8px}.course-tile-top h3{margin:4px 0 0;font-size:24px;font-weight:900;letter-spacing:-.03em}.course-tile-top p{margin:0;font-size:15px;font-weight:700}
 .course-tile-body{background:#fff;margin-top:auto;padding:14px 20px 20px;display:grid;gap:6px;border-radius:24px 24px 0 0}
 .course-tile-cta{margin-top:12px;width:100%;justify-content:center}
+/* Progress screen, rebuilt to the preview's stat tiles */
+.progress-screen{display:grid;gap:18px}.progress-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stat-tile{border-radius:26px;padding:22px;display:grid;gap:4px;color:var(--ink)}.stat-tile strong{font-size:44px;font-weight:900;letter-spacing:-.05em;line-height:1}.stat-tile span{font-weight:800;font-size:15px}
+.stat-teal{background:var(--mint)}.stat-sun{background:var(--yellow)}
+.progress-skills{display:grid;gap:14px}.progress-skills h2{margin:0;font-size:22px;letter-spacing:-.04em}.progress-skills p{margin:0}
+@media(max-width:760px){.progress-stats{grid-template-columns:1fr}}
