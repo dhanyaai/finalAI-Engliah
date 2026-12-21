@@ -1,4 +1,4 @@
-import type { Lesson, ReviewState } from '@renderer/data/academy'
+import type { Lesson, ReviewState } from '../academy'
 
 /**
  * Pre-A1 lessons, written for ages 5–8 starting out in English.

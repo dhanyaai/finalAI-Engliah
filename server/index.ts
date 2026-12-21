@@ -20,6 +20,7 @@ import { promisify } from 'util'
 import { Pool } from 'pg'
 import { validateCurriculumInput, canPublishLesson } from '../src/shared/curriculum'
 import {
+import { previousLessonId } from '../src/renderer/src/data/academy'
   createLocalAuthRouter,
   createSessionAuthenticator,
   requireSameOrigin
@@ -451,6 +452,23 @@ app.post('/api/family/children/:childId/lessons/:lessonId/complete', requireAuth
     const duration = Math.min(180, Math.max(0, Number(req.body?.duration) || 0))
     const score = Math.min(100, Math.max(0, Number(req.body?.score) || 0))
     const lessonId = req.params.lessonId.slice(0, 120)
+    const previous = previousLessonId(lessonId)
+    if (previous) {
+      const gate = await pool.query(
+        `SELECT p.completed_lesson_ids ? $1 AS done
+         FROM child_progress p JOIN child_profiles c ON c.id = p.child_id
+         WHERE c.id = $2 AND c.family_id = $3`,
+        [previous, req.params.childId, familyId]
+      )
+      if (!gate.rowCount) {
+        res.status(404).json({ error: 'Child not found' })
+        return
+      }
+      if (!gate.rows[0].done) {
+        res.status(409).json({ error: 'Finish the previous lesson first' })
+        return
+      }
+    }
     const result = await pool.query(
       `UPDATE child_progress p SET
          completed_lesson_ids = p.completed_lesson_ids || to_jsonb($1::text),

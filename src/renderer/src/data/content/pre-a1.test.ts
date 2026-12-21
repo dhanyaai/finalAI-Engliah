@@ -20,3 +20,14 @@ describe('Pre-A1 written lessons', () => {
     }
   })
 })
+
+describe('lesson order', () => {
+  it('unlocks lessons one after another', async () => {
+    const { lessonStates, nextLessonId } = await import('@renderer/data/academy')
+    const states = lessonStates(['prea1-p1-01'])
+    expect(states['prea1-p1-01']).toBe('done')
+    expect(states['prea1-p1-02']).toBe('open')
+    expect(states['prea1-p1-03']).toBe('locked')
+    expect(nextLessonId(['prea1-p1-01'])).toBe('prea1-p1-02')
+  })
+})
