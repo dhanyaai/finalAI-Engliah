@@ -62,7 +62,7 @@ class MemoryPool {
     const accountsBefore = new Map(this.accounts)
     const sessionsBefore = new Map(this.sessions)
     let inTransaction = false
-    const query = async (sql: string, values: unknown[] = []) => {
+    const query = async (sql: string, values: unknown[] = []): Promise<{ rows: Record<string, unknown>[] }> => {
       this.statements.push(sql)
       if (sql === 'BEGIN') {
         inTransaction = true
@@ -124,7 +124,7 @@ class MemoryPool {
   }
 }
 
-async function startServer(pool: MemoryPool) {
+async function startServer(pool: MemoryPool): Promise<{ baseUrl: string; close: () => Promise<void> }> {
   const app = express()
   app.set('trust proxy', 1)
   app.use(express.json())

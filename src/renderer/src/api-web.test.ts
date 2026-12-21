@@ -79,7 +79,7 @@ function sseResponse(...events: Array<Record<string, string>>): Response {
   return new Response(body, { status: 200 })
 }
 
-async function setup() {
+async function setup(): Promise<{ api: typeof window.api; fetchMock: ReturnType<typeof vi.fn>; states: string[]; transcripts: Array<{ text: string; interim?: boolean }> }> {
   vi.resetModules()
   recognizers.length = 0
   utterances.length = 0
@@ -107,7 +107,7 @@ async function setup() {
   return { api, fetchMock, states, transcripts }
 }
 
-function result(text: string, isFinal: boolean) {
+function result(text: string, isFinal: boolean): { isFinal: boolean; 0: { transcript: string; confidence: number }; length: number } {
   return { isFinal, 0: { transcript: text, confidence: 1 }, length: 1 }
 }
 

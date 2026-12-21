@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 
-const response=(status:number,body?:unknown)=>({
+const response=(status:number,body?:unknown):{status:number;ok:boolean;json:ReturnType<typeof vi.fn>}=>({
  status,
  ok:status>=200&&status<300,
  json:vi.fn().mockResolvedValue(body)
