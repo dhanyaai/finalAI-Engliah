@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { catalogLessons } from './academy'
-import { CHAPTER_VIDEO_TITLES, CHAPTER_VIDEOS_APPROVED, chapterVideoFor } from './lesson-videos'
+import { CHAPTER_VIDEO_TITLES, chapterVideoFor, videoSessions } from './lesson-videos'
 
 describe('chapter videos', () => {
   it('every mapped title matches exactly one catalog lesson', () => {
     for (const title of CHAPTER_VIDEO_TITLES) {
-      const matches = catalogLessons.filter((l) => l.title === title)
-      expect(matches.length, title).toBe(1)
+      expect(catalogLessons.filter((l) => l.title === title).length, title).toBe(1)
     }
   })
 
@@ -18,9 +17,13 @@ describe('chapter videos', () => {
     }
   })
 
-  it('attaches a video to every mapped lesson once approved', () => {
-    expect(CHAPTER_VIDEOS_APPROVED).toBe(true)
-    const withVideo = catalogLessons.filter((l) => l.video)
-    expect(withVideo.length).toBe(CHAPTER_VIDEO_TITLES.length)
+  it('lists one separate video session per chapter video', () => {
+    const sessions = videoSessions()
+    expect(sessions.length).toBe(CHAPTER_VIDEO_TITLES.length)
+    expect(new Set(sessions.map((s) => s.video.playbackUrl)).size).toBe(sessions.length)
+  })
+
+  it('does not attach videos to lessons', () => {
+    expect(catalogLessons.some((l) => l.video?.playbackUrl)).toBe(false)
   })
 })

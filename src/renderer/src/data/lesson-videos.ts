@@ -1,9 +1,9 @@
-import type { Lesson, LessonVideo } from './academy'
+import type { LessonVideo } from './academy'
 
 /**
  * Single-chapter videos from the LucyMax English playlist, matched by topic.
  * Compilation videos (Chapter 1 to 20, and so on) are not used here.
- * Videos stay hidden until CHAPTER_VIDEOS_APPROVED is set to true after educator review.
+ * Shown as separate video sessions, not inside lessons. Hidden until CHAPTER_VIDEOS_APPROVED is true.
  */
 export const CHAPTER_VIDEOS_APPROVED = true
 
@@ -38,11 +38,20 @@ export function chapterVideoFor(title: string): LessonVideo | undefined {
   }
 }
 
-/** Adds the matched video to a lesson, but only once videos are approved. */
-export function withChapterVideo(lesson: Lesson): Lesson {
-  if (!CHAPTER_VIDEOS_APPROVED) return lesson
-  const video = chapterVideoFor(lesson.title)
-  return video ? { ...lesson, video } : lesson
+export const CHAPTER_VIDEO_TITLES = Object.keys(CHAPTER_VIDEO_IDS)
+
+export interface VideoSession {
+  title: string
+  chapters: string
+  video: LessonVideo
 }
 
-export const CHAPTER_VIDEO_TITLES = Object.keys(CHAPTER_VIDEO_IDS)
+/** Separate video sessions, one per chapter, shown on their own page. Empty until approved. */
+export function videoSessions(): VideoSession[] {
+  if (!CHAPTER_VIDEOS_APPROVED) return []
+  return CHAPTER_VIDEO_TITLES.map((title) => ({
+    title,
+    chapters: CHAPTER_VIDEO_IDS[title].chapters,
+    video: chapterVideoFor(title)!
+  }))
+}

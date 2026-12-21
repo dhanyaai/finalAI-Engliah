@@ -1,4 +1,3 @@
-import { withChapterVideo } from './lesson-videos'
 import { preA1Lessons } from './content/pre-a1'
 import { a1Lessons } from './content/a1'
 import { a2Lessons } from './content/a2'
@@ -290,7 +289,7 @@ const generatedLessons: Lesson[] = courses.flatMap((course) =>
 const writtenLessons: Record<string, Lesson> = Object.fromEntries(
   [...preA1Lessons, ...a1Lessons, ...a2Lessons, ...b1Lessons, ...b2Lessons, ...c1Lessons].map((l) => [l.id, l])
 )
-export const catalogLessons: Lesson[] = generatedLessons.map((l) => withChapterVideo(writtenLessons[l.id] ?? l))
+export const catalogLessons: Lesson[] = generatedLessons.map((l) => writtenLessons[l.id] ?? l)
 /** Lessons are taught in catalog order; each one unlocks after the one before it. */
 const orderIndex = new Map(catalogLessons.map((l, i) => [l.id, i]))
 export function previousLessonId(id: string): string | null {
