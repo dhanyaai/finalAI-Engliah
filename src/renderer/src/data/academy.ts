@@ -1,4 +1,9 @@
 import { preA1Lessons } from './content/pre-a1'
+import { a1Lessons } from './content/a1'
+import { a2Lessons } from './content/a2'
+import { b1Lessons } from './content/b1'
+import { b2Lessons } from './content/b2'
+import { c1Lessons } from './content/c1'
 export type AgeBand = '5–8' | '9–12' | '13–15'
 export interface LearnerProfile {
   name: string
@@ -282,7 +287,7 @@ const generatedLessons: Lesson[] = courses.flatMap((course) =>
 )
 /** Written lessons replace the generated placeholder with the same id. */
 const writtenLessons: Record<string, Lesson> = Object.fromEntries(
-  preA1Lessons.map((l) => [l.id, l])
+  [...preA1Lessons, ...a1Lessons, ...a2Lessons, ...b1Lessons, ...b2Lessons, ...c1Lessons].map((l) => [l.id, l])
 )
 export const catalogLessons: Lesson[] = generatedLessons.map((l) => writtenLessons[l.id] ?? l)
 /** Lessons are taught in catalog order; each one unlocks after the one before it. */
