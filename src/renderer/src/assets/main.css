@@ -1,9 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap');
 @import './base.css';
 
 :root {
-  --ink:#211a3a; --muted:#766f91; --paper:#fffaf2; --lav:#e8ddff; --coral:#ff7b68;
-  --cat:#6f4bf2; --cat-dark:#5132bd; --mint:#bcefe0; --yellow:#ffd36e; --line:#e9e1f3;
-  font-family:'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --ink:#2B2D42; --muted:#4A4E69; --paper:#FFF8EC; --lav:#E7E1FF; --coral:#FF7A59;
+  --cat:#17776d; --cat-dark:#0f5c55; --mint:#CDEFE9; --yellow:#FFC93C; --line:#EFE6D6;
+  font-family:Nunito, ui-sans-serif, system-ui, sans-serif;
   color:var(--ink); background:var(--paper);
 }
 *{box-sizing:border-box} body{margin:0;min-width:320px;min-height:100vh;background:var(--paper);user-select:text}
