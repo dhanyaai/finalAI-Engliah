@@ -1,3 +1,4 @@
+import { preA1Lessons } from '@renderer/data/content/pre-a1'
 export type AgeBand='5–8'|'9–12'|'13–15'
 export interface LearnerProfile{name:string;ageBand:AgeBand;level:string;dailyGoalMinutes:number}
 export interface Unit{id:string;title:string;lessons:number;lessonIds?:string[]}
@@ -37,7 +38,7 @@ export const lessonsByLevel:Record<string,Lesson>={
  }
 const unitTopics:Record<string,string[]>={ 'Pre-A1':['Hello, world','My little day','Play and move'], A1:['Meet and greet','Home base','Out and about'], A2:['Small adventures','Food lab','The big idea'], B1:['City signals','Make it happen','Point of view'], B2:['The bigger picture','Culture club','Future voices'], C1:['Elegant arguments','Deep listening','Your signature'] }
 /** The complete catalog used by the learner app and as the review-import seed. */
-export const catalogLessons:Lesson[]=courses.flatMap(course=>course.units.flatMap((unit,unitIndex)=>{
+const generatedLessons:Lesson[]=courses.flatMap(course=>course.units.flatMap((unit,unitIndex)=>{
  const topic=unitTopics[course.level]?.[unitIndex]??unit.title
  return Array.from({length:unit.lessons},(_,index)=>{
   const n=index+1; const id=`${course.level.toLowerCase().replace('-','')}-${unit.id}-${String(n).padStart(2,'0')}`
@@ -45,6 +46,9 @@ export const catalogLessons:Lesson[]=courses.flatMap(course=>course.units.flatMa
   return {id,courseLevel:course.level,unitId:unit.id,ageBands:course.ageBands,title:n===1?base.title:`${topic}: part ${n}`,objective:n===1?base.objective:`Build confidence with ${topic.toLowerCase()} in a new situation.`,duration:base.duration,type:base.type,status:'Draft',reviewState:'draft' as ReviewState,vocabulary:base.vocabulary,transcript:`${base.title}. ${base.objective} Let’s practise together.`,activities:[{type:'listen' as const,prompt:'Listen and repeat the useful phrase.'},{type:'speak' as const,prompt:'Say your own answer aloud.'}],assessment:{prompt:`Choose the best word for ${topic}.`,answer:base.vocabulary[0],options:[base.vocabulary[0],base.vocabulary[1],'perhaps']},review:{educatorApproved:false,ageSafetyApproved:false}} satisfies Lesson
  })
 }))
+/** Written lessons replace the generated placeholder with the same id. */
+const writtenLessons:Record<string,Lesson>=Object.fromEntries(preA1Lessons.map(l=>[l.id,l]))
+export const catalogLessons:Lesson[]=generatedLessons.map(l=>writtenLessons[l.id]??l)
 export const lessonScenesByLevel:Record<string,VideoScene[]>=Object.fromEntries(Object.entries(lessonsByLevel).map(([level,lesson])=>[level,[
  {heading:lesson.title,body:`Pip opens a small challenge in ${level}. Watch the idea take shape, then make it yours.`,spokenText:lesson.vocabulary[0],accent:courses.find(c=>c.level===level)?.color??'#ff7b68'},
  {heading:'Notice the useful pattern.',body:lesson.objective,spokenText:lesson.vocabulary.slice(0,2).join(' · '),accent:'#ffd36e'},
