@@ -230,7 +230,7 @@ async function requireParentAccess(req: AuthRequest, res: express.Response, next
   }
 }
 
-function curriculumLesson(row: Record<string, any>): Record<string, unknown> {
+function curriculumLesson(row: Record<string, unknown>): Record<string, unknown> {
   return {
     id: row.id, courseLevel: row.level, unitId: row.unit_id, ageBands: row.age_bands, title: row.title,
     objective: row.objective, duration: row.duration, type: row.lesson_type,
@@ -327,7 +327,7 @@ app.post('/api/curriculum/lessons/:lessonId/publish', requireAuth, requireParent
   } catch { res.status(500).json({ error: 'Could not publish lesson' }) }
 })
 
-function cleanProfile(body: Record<string, unknown>) {
+function cleanProfile(body: Record<string, unknown>): { name: string; ageBand: string; level: string; dailyGoalMinutes: number } {
   const name = typeof body.name === 'string' ? body.name.trim().slice(0, 80) : ''
   const ageBand = body.ageBand
   const level = typeof body.level === 'string' ? body.level.trim().slice(0, 20) : ''
