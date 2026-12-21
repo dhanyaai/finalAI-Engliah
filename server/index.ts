@@ -529,6 +529,44 @@ app.post('/api/family/pin/verify', requireAuth, async (req: AuthRequest, res) =>
   res.json({ ok: true })
 })
 
+// Saves a finished game: keeps the best score and the number of plays per game.
+app.post(
+  '/api/family/children/:childId/games/:gameId/score',
+  requireAuth,
+  async (req: AuthRequest, res) => {
+    try {
+      const familyId = await familyIdFor(req.userId!)
+      const score = Math.min(100, Math.max(0, Math.round(Number(req.body?.score) || 0)))
+      const gameId = String(req.params.gameId).slice(0, 60)
+      if (!/^[a-z0-9-]+$/.test(gameId)) {
+        res.status(400).json({ error: 'Unknown game' })
+        return
+      }
+      const result = await pool.query(
+        `UPDATE child_progress p SET
+         skill_scores = jsonb_set(
+           jsonb_set(p.skill_scores, '{games}', COALESCE(p.skill_scores->'games', '{}'::jsonb), true),
+           ARRAY['games', $1::text], jsonb_build_object(
+           'best', GREATEST(COALESCE((p.skill_scores->'games'->$1::text->>'best')::int, 0), $2::int),
+           'plays', COALESCE((p.skill_scores->'games'->$1::text->>'plays')::int, 0) + 1
+         ), true),
+         updated_at = now()
+       FROM child_profiles c
+       WHERE p.child_id = c.id AND c.id = $3 AND c.family_id = $4
+       RETURNING p.skill_scores->'games'->$1::text AS game`,
+        [gameId, score, req.params.childId, familyId]
+      )
+      if (!result.rowCount) {
+        res.status(404).json({ error: 'Child not found' })
+        return
+      }
+      res.json({ game: result.rows[0].game })
+    } catch {
+      res.status(500).json({ error: 'Could not save game score' })
+    }
+  }
+)
+
 app.delete('/api/family', requireAuth, requireParentAccess, async (req: AuthRequest, res) => {
   // Family deletion cascades through its local account and sessions, ensuring
   // that the deleted account cannot remain signed in.
