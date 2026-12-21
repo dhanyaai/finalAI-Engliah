@@ -5,7 +5,7 @@ import type { Lesson, LessonVideo } from './academy'
  * Compilation videos (Chapter 1 to 20, and so on) are not used here.
  * Videos stay hidden until CHAPTER_VIDEOS_APPROVED is set to true after educator review.
  */
-export const CHAPTER_VIDEOS_APPROVED = false
+export const CHAPTER_VIDEOS_APPROVED = true
 
 const CHAPTER_VIDEO_IDS: Record<string, { id: string; chapters: string }> = {
   'Hello and goodbye': { id: 'by1QAoRcc-U', chapters: 'Ch.1 and Ch.2' },

@@ -18,9 +18,9 @@ describe('chapter videos', () => {
     }
   })
 
-  it('shows no video until videos are approved', () => {
-    if (!CHAPTER_VIDEOS_APPROVED) {
-      expect(catalogLessons.filter((l) => l.video).length).toBe(0)
-    }
+  it('attaches a video to every mapped lesson once approved', () => {
+    expect(CHAPTER_VIDEOS_APPROVED).toBe(true)
+    const withVideo = catalogLessons.filter((l) => l.video)
+    expect(withVideo.length).toBe(CHAPTER_VIDEO_TITLES.length)
   })
 })
