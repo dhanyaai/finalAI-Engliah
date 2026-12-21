@@ -30,3 +30,32 @@ button,input,select{font:inherit} button{cursor:pointer;border:0} #root{min-heig
 .home-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.home-tile{min-height:180px;border-radius:26px;padding:20px;text-align:left;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:.2s}.home-tile:hover{transform:translateY(-3px)}.home-tile strong{font-size:21px;font-weight:900;letter-spacing:-.03em}.home-tile small{font-size:14px;font-weight:700}
 .tile-coral{background:var(--coral)}.tile-teal{background:var(--mint)}.tile-sun{background:var(--yellow)}.tile-lilac{background:var(--lav)}
 @media(max-width:760px){.home-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.home-tile{min-height:140px}}
+/* Latest UI pass: rounder, friendlier surfaces across all screens */
+.btn{min-height:48px;border-radius:16px;font-weight:900}
+.btn-primary{background:var(--coral);box-shadow:0 4px 0 #d9533f}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #d9533f}
+.btn-quiet{background:var(--lav);color:var(--cat-dark)}
+.card{border-radius:24px;border:0;box-shadow:0 2px 0 var(--line)}
+.hero{border-radius:30px}
+.course-card{border-radius:26px;overflow:hidden;transition:.2s}
+.course-card:hover{transform:translateY(-3px)}
+.course-color{height:70px;border-radius:0}
+.course-body{padding:18px 20px 22px}
+.pill{background:var(--yellow);color:var(--ink);border-radius:999px}
+.unit{border-top:0;border-bottom:1px dashed var(--line);padding:12px 0}
+.video{border-radius:30px}
+.word{background:var(--yellow);border-radius:16px;font-weight:900}
+.quiz-options button{min-height:52px;border-radius:16px;font-weight:800}
+.quiz-options button:hover{border-color:var(--teal,#2BB3A3);background:#f7fffd}
+.quiz-options button.correct{background:#CDEFE9;border-color:#2BB3A3}
+.quiz-options button.wrong{background:#FFE0D9;border-color:var(--coral)}
+.nav button{border-radius:16px;font-weight:800}
+.nav button:hover,.nav button.active{background:var(--yellow);color:var(--ink)}
+.progress{background:#E9F6F4}
+.progress i{background:var(--teal,#2BB3A3)}
+.skill-line .progress i{background:var(--coral)}
+.admin-table th,.admin-table td{padding:12px 10px}
+.tabs button{border-radius:14px;min-height:44px}
+.tabs button.active{background:var(--coral);color:var(--ink)}
+.tabs button.active{background:var(--coral)}
+@media(max-width:760px){.course-color{height:56px}}
