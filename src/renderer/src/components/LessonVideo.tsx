@@ -76,6 +76,7 @@ export function LessonVideo({
         playsInline
         preload="metadata"
         aria-label={title}
+        onError={() => setError("This video could not be played. Ask a grown-up to check the video link in the lesson settings.")}
         style={{ width: '100%', borderRadius: 16, background: '#000' }}
       />
       {error && <p style={{ color: 'var(--coral)' }}>{error}</p>}
