@@ -20,11 +20,11 @@ import { promisify } from 'util'
 import { Pool } from 'pg'
 import { validateCurriculumInput, canPublishLesson } from '../src/shared/curriculum'
 import {
-import { previousLessonId } from '../src/renderer/src/data/academy'
   createLocalAuthRouter,
   createSessionAuthenticator,
   requireSameOrigin
 } from './localAuth'
+import { previousLessonId } from '../src/renderer/src/data/academy'
 
 // ─── Config ──────────────────────────────────────────────────────────────────
 
