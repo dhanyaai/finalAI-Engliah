@@ -73,3 +73,9 @@ button,input,select{font:inherit} button{cursor:pointer;border:0} #root{min-heig
 .stat-teal{background:var(--mint)}.stat-sun{background:var(--yellow)}
 .progress-skills{display:grid;gap:14px}.progress-skills h2{margin:0;font-size:22px;letter-spacing:-.04em}.progress-skills p{margin:0}
 @media(max-width:760px){.progress-stats{grid-template-columns:1fr}}
+/* Parent screen, rebuilt to the preview's hero and card grid */
+.parent-screen{display:grid;gap:18px}.parent-hero{background:var(--cat);color:#fff;border-radius:30px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.parent-hero h2{margin:8px 0 6px;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.05em}.parent-hero p{margin:0;color:#e6f7f4}
+.parent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.parent-card{display:grid;gap:12px;align-content:start}.parent-card h3{margin:0;font-size:20px;letter-spacing:-.03em}
+.parent-check{display:flex;gap:8px;align-items:center;font-weight:700}.parent-lock{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.danger-zone{border:0}
+@media(max-width:760px){.parent-grid{grid-template-columns:1fr}}
